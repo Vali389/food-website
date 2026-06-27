@@ -21,8 +21,8 @@ export default function Hero() {
   return (
     <section
       ref={ref}
-      className="relative min-h-screen w-full overflow-hidden text-white pt-20"
-      style={{ background: "linear-gradient(135deg,#e11d48 0%,#be123c 50%,#9f1239 100%)", perspective: 1400 }}
+      className="relative min-h-screen w-full overflow-hidden text-white pt-20 bg-[#9f1239]"
+      style={{ perspective: 1400 }}
       data-testid="hero-section"
     >
       {/* Sora 2 generated background video */}
@@ -31,12 +31,14 @@ export default function Hero() {
         muted
         loop
         playsInline
-        className="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-overlay"
+        className="absolute inset-0 w-full h-full object-cover"
       >
         <source src="/hero-video.mp4" type="video/mp4" />
       </video>
-      {/* Subtle texture */}
-      <div className="absolute inset-0 opacity-30 mix-blend-overlay [background-image:radial-gradient(circle_at_25%_25%,rgba(255,255,255,0.4),transparent_50%),radial-gradient(circle_at_75%_75%,rgba(0,0,0,0.3),transparent_50%)]" />
+      {/* Red brand tint over video */}
+      <div className="absolute inset-0" style={{ background: "linear-gradient(135deg,rgba(225,29,72,0.25) 0%,rgba(159,18,57,0.4) 100%)" }} />
+      {/* Vignette + dark scrim for legibility */}
+      <div className="absolute inset-0 [background-image:radial-gradient(circle_at_50%_50%,rgba(0,0,0,0.15)_0%,rgba(0,0,0,0.55)_100%)]" />
 
       {/* Floating food 3D chips */}
       <div className="absolute inset-0 hidden md:block pointer-events-none" style={{ transformStyle: "preserve-3d" }}>
