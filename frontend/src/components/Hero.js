@@ -31,7 +31,7 @@ export default function Hero() {
         muted
         loop
         playsInline
-        className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-overlay"
+        className="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-overlay"
       >
         <source src="/hero-video.mp4" type="video/mp4" />
       </video>

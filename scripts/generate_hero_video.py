@@ -9,10 +9,13 @@ from emergentintegrations.llm.openai.video_generation import OpenAIVideoGenerati
 OUTPUT = "/app/frontend/public/hero-video.mp4"
 
 PROMPT = (
-    "Cinematic slow-motion close-up of a steaming Hyderabadi chicken biryani in a copper handi, "
-    "saffron-stained basmati rice glistening, fried onions and mint garnish, warm golden light, "
-    "soft smoke rising, shallow depth of field, gentle camera push-in, food photography aesthetic, "
-    "hyper-realistic, restaurant ambience"
+    "Cinematic 12-second food montage. Begin with extreme close-up of flickering orange tandoor flames "
+    "licking smoky chicken kebab skewers, embers glowing red. Slow pan to a steaming Hyderabadi chicken "
+    "biryani in a hammered copper handi being uncovered, fragrant steam rising, saffron-stained basmati "
+    "rice glistening with melted ghee, mint and fried onions garnish. Gentle dolly to butter chicken "
+    "swirling with cream in a cast-iron kadhai, rich red gravy bubbling. Warm golden restaurant light, "
+    "shallow depth of field, slow-motion smoke, hyper-realistic food photography, vibrant red and amber "
+    "tones, ultra-detailed textures, 4K cinematic"
 )
 
 
@@ -20,10 +23,10 @@ def main():
     api_key = os.environ.get("EMERGENT_LLM_KEY")
     if not api_key:
         raise RuntimeError("EMERGENT_LLM_KEY missing in /app/backend/.env")
-    print("[INFO] Generating Sora 2 hero video... this can take 2-5 min")
+    print("[INFO] Generating Sora 2 hero video (12s)... this can take 5-10 min")
     gen = OpenAIVideoGeneration(api_key=api_key)
     video_bytes = gen.text_to_video(
-        prompt=PROMPT, model="sora-2", size="1280x720", duration=4, max_wait_time=600
+        prompt=PROMPT, model="sora-2", size="1280x720", duration=12, max_wait_time=900
     )
     if not video_bytes:
         raise RuntimeError("Video generation returned no bytes")
