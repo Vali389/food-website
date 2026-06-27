@@ -1,0 +1,112 @@
+{
+  "theme": "light",
+  "archetype": "1 (Organic & Earthy)",
+  "brand_identity": {
+    "name": "ZipKaro Food",
+    "domain": "E-commerce Food Delivery",
+    "tone": "Premium, highly animated (3D), organic, smooth"
+  },
+  "colors": {
+    "primary": "#E25326",
+    "primary_hover": "#C2431E",
+    "secondary": "#2A3B2A",
+    "background_base": "#FDFBF7",
+    "background_card": "#FFFFFF",
+    "surface_glass": "rgba(255, 255, 255, 0.7)",
+    "text_primary": "#1A1A1A",
+    "text_secondary": "#5C5C5C",
+    "border_subtle": "rgba(42, 59, 42, 0.1)",
+    "accent": "#E8AA42"
+  },
+  "typography": {
+    "heading_font": "Cabinet Grotesk, sans-serif",
+    "body_font": "Outfit, sans-serif",
+    "rules": {
+      "h1": "text-5xl lg:text-6xl tracking-tight leading-none font-black",
+      "h2": "text-3xl lg:text-4xl tracking-tight font-bold",
+      "h3": "text-xl lg:text-2xl font-semibold",
+      "body": "text-base leading-relaxed font-normal",
+      "overline": "text-sm uppercase tracking-[0.2em] font-medium"
+    }
+  },
+  "spacing_and_layout": {
+    "container_padding": "px-6 lg:px-12",
+    "section_spacing": "py-20 lg:py-32",
+    "grid_system": {
+      "product_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8",
+      "bento_hero": "grid grid-cols-1 md:grid-cols-12 gap-6"
+    },
+    "border_radius": "rounded-2xl"
+  },
+  "components": {
+    "hero_section": {
+      "layout": "relative h-[90vh] w-full flex items-center justify-center overflow-hidden",
+      "background": "video with object-cover w-full h-full absolute inset-0",
+      "overlay": "absolute inset-0 bg-black/40",
+      "content": "relative z-10 text-center text-white space-y-6 max-w-4xl mx-auto px-4",
+      "animation": "framer-motion 3D scroll transform, stagger children"
+    },
+    "navigation": {
+      "style": "Crystal Glassmorphism sticky header. backdrop-blur-xl bg-white/70 border-b border-black/5",
+      "links": ["Home", "Biryani", "Veg", "Non-Veg", "Chinese", "Desserts", "Beverages"],
+      "cart_trigger": "Button with badge for cart items"
+    },
+    "product_card": {
+      "style": "Solid bg-white, soft ambient shadow, 1px subtle border. Hover: -translate-y-2, shadow-xl",
+      "image_container": "overflow-hidden rounded-t-2xl h-64",
+      "image_hover": "scale-105 transition-transform duration-500",
+      "content": "p-6 space-y-2",
+      "action": "Add to Cart button, full width, primary color"
+    },
+    "product_detail_page": {
+      "layout": "grid grid-cols-1 lg:grid-cols-2 gap-12 py-12 px-6",
+      "image_gallery": "framer-motion layoutId for seamless transition from grid. 3D tilt effect on hover.",
+      "info": "space-y-6",
+      "actions": "Quantity selector, Add to Cart, Buy Now"
+    },
+    "cart_drawer": {
+      "style": "fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl z-50 p-6 flex flex-col",
+      "animation": "slide in from right (framer-motion x: 100% to 0%)"
+    },
+    "checkout_form": {
+      "style": "bg-white p-8 rounded-2xl shadow-sm border border-border_subtle max-w-2xl mx-auto",
+      "fields": ["Name", "Phone", "Delivery Address", "Payment Method (Radio)"]
+    }
+  },
+  "motion_and_3D": {
+    "library": "framer-motion",
+    "page_transitions": {
+      "initial": { "opacity": 0, "y": 20 },
+      "animate": { "opacity": 1, "y": 0, "transition": { "duration": 0.5, "ease": [0.22, 1, 0.36, 1] } },
+      "exit": { "opacity": 0, "y": -20, "transition": { "duration": 0.3 } }
+    },
+    "hover_3D_tilt": {
+      "whileHover": { "rotateX": 5, "rotateY": -5, "scale": 1.02 },
+      "transition": { "type": "spring", "stiffness": 300, "damping": 20 }
+    }
+  },
+  "media": {
+    "hero_video": "https://zipkaro.store/bg-vid-hero.mp4",
+    "images": {
+      "biryani": "https://images.pexels.com/photos/9738983/pexels-photo-9738983.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "veg_food": "https://images.pexels.com/photos/36388454/pexels-photo-36388454.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "indian_dishes": "https://images.pexels.com/photos/17050759/pexels-photo-17050759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "chef_plating": "https://images.pexels.com/photos/4669244/pexels-photo-4669244.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "family_dining": "https://images.pexels.com/photos/7469285/pexels-photo-7469285.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "premium_steak": "https://images.pexels.com/photos/36430157/pexels-photo-36430157.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  },
+  "testing": {
+    "rules": "All interactive elements MUST include a data-testid attribute (e.g., data-testid='add-to-cart-btn', data-testid='checkout-form-submit')."
+  },
+  "instructions_to_main_agent": [
+    "NOTE: You are working with .js files, NOT .tsx. Use standard JS with React and Tailwind classes.",
+    "Install required dependencies: framer-motion, lucide-react, react-router-dom.",
+    "Import Cabinet Grotesk and Outfit fonts via Google Fonts or Fontshare in index.css.",
+    "Create seamless framer-motion transitions between the product grid and detail pages using AnimatePresence and layoutId.",
+    "Build the hero section with the background video from media.hero_video and max bg-black/40 overlay.",
+    "Implement the 'Add to Cart -> Cart Drawer -> Checkout -> Confirmation' flow.",
+    "Make sure all 3D tilt effects on product cards are smooth and performant using framer-motion's useMotionValue and useTransform.",
+    "Mock robust data for products in categories: Biryani, Veg, Non-Veg, Chinese, Desserts, Beverages using the provided images."
+  ]
+}
