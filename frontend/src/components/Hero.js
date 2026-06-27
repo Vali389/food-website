@@ -42,7 +42,7 @@ export default function Hero() {
         ref={audioRef}
         loop
         preload="auto"
-        src="/hero-music.mp3"
+        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
       />
       {/* Sound toggle */}
       <button
