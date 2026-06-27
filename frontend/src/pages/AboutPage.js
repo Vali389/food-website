@@ -18,7 +18,7 @@ export default function AboutPage() {
         title="We obsess over"
         italic="every grain."
         subtitle="ZipKaro began as a 4-table biryani shack in Old Hyderabad. 26 years and 12,000 daily orders later, we still cook every biryani in copper handis, on coal, for six hours."
-        bgImage="https://images.pexels.com/photos/4669244/pexels-photo-4669244.jpeg?auto=compress&cs=tinysrgb&w=1600"
+        bgImage="https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=1600"
       />
 
       <section className="max-w-7xl mx-auto px-6 lg:px-10 mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

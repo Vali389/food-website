@@ -28,7 +28,7 @@ export default function ContactPage() {
         title="Say"
         italic="hello."
         subtitle="Catering enquiry, feedback or just craving a chat about biryani — we'd love to hear from you."
-        bgImage="https://images.pexels.com/photos/4331491/pexels-photo-4331491.jpeg?auto=compress&cs=tinysrgb&w=1600"
+        bgImage="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1600"
       />
 
       <section className="max-w-7xl mx-auto px-6 lg:px-10 mt-16 grid lg:grid-cols-12 gap-10">

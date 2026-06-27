@@ -11,7 +11,7 @@ export default function PageHero({ eyebrow, title, italic, suffix, subtitle, bgI
     >
       {bgImage && (
         <div
-          className="absolute inset-0 opacity-30 mix-blend-overlay"
+          className="absolute inset-0 opacity-55"
           style={{ backgroundImage: `url('${bgImage}')`, backgroundSize: "cover", backgroundPosition: "center" }}
         />
       )}
