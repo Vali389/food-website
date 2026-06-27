@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Play, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Play, Sparkles, Star, Volume2, VolumeX } from "lucide-react";
 
 // Floating food chips (3D parallax)
 const FLOAT = [
@@ -14,6 +14,8 @@ const FLOAT = [
 
 export default function Hero() {
   const ref = useRef(null);
+  const audioRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const yText = useTransform(scrollYProgress, [0, 1], [0, 200]);
   const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
@@ -35,6 +37,29 @@ export default function Hero() {
       >
         <source src="/hero-video.mp4" type="video/mp4" />
       </video>
+      {/* Background music (autoplay-friendly, controlled by toggle) */}
+      <audio
+        ref={audioRef}
+        loop
+        preload="auto"
+        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+      />
+      {/* Sound toggle */}
+      <button
+        onClick={() => {
+          const a = audioRef.current;
+          if (!a) return;
+          if (a.paused) { a.volume = 0.45; a.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); }
+          else { a.pause(); setPlaying(false); }
+        }}
+        data-testid="hero-sound-toggle"
+        aria-label={playing ? "Mute background music" : "Play background music"}
+        className="absolute top-24 right-6 lg:right-10 z-20 inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-4 py-2 text-white text-xs font-semibold uppercase tracking-wider hover:bg-white/25 transition"
+      >
+        {playing ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+        {playing ? "Music on" : "Tap for music"}
+      </button>
+
       {/* Red brand tint over video */}
       <div className="absolute inset-0" style={{ background: "linear-gradient(135deg,rgba(225,29,72,0.25) 0%,rgba(159,18,57,0.4) 100%)" }} />
       {/* Vignette + dark scrim for legibility */}
