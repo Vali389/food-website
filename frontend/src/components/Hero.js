@@ -25,6 +25,16 @@ export default function Hero() {
       style={{ background: "linear-gradient(135deg,#e11d48 0%,#be123c 50%,#9f1239 100%)", perspective: 1400 }}
       data-testid="hero-section"
     >
+      {/* Sora 2 generated background video */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-overlay"
+      >
+        <source src="/hero-video.mp4" type="video/mp4" />
+      </video>
       {/* Subtle texture */}
       <div className="absolute inset-0 opacity-30 mix-blend-overlay [background-image:radial-gradient(circle_at_25%_25%,rgba(255,255,255,0.4),transparent_50%),radial-gradient(circle_at_75%_75%,rgba(0,0,0,0.3),transparent_50%)]" />
 
